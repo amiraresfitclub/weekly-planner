@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ARES Planner">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>ARES | برنامه شخصی</title>
 <style>
 :root{--bg:#090f1b;--panel:#111b2b;--panel2:#172337;--line:#26364d;--ink:#f3f6fb;--muted:#91a0b5;--blue:#58a6ff;--red:#e34d63;--green:#43c59e;--gold:#e5b65c}
@@ -20,9 +21,8 @@ main{max-width:760px;margin:auto;padding:0 15px}.datebar{display:flex;justify-co
 .task{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.task input{appearance:none;width:22px;height:22px;border:2px solid #536781;border-radius:7px;flex:none;margin:0;position:relative}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";position:absolute;color:#07130f;font-weight:900;left:4px;top:-2px}.task.done{opacity:.62}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-info{min-width:0;flex:1}.task-time{font-size:11px;color:var(--blue);direction:ltr;text-align:right}.task-name{font-size:14px;font-weight:650}.task-note{font-size:10px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
 .primary{border:0;background:linear-gradient(135deg,#2776c8,#4b9cf1);color:white;border-radius:12px;padding:10px 14px;font-weight:700}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:9px 12px}.danger{color:#ff8795}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}.nav{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 2px}.nav i{display:block;font-style:normal;font-size:19px}.nav.active{color:var(--blue)}
-.view{display:none}.view.active{display:block}
-.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.daypick{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:8px 1px;text-align:center;font-size:10px}.daypick b{display:block;color:var(--ink);font-size:14px}.daypick.active{background:#1b3a5e;border-color:var(--blue);color:#cfe6ff}.daypick.today b{color:var(--green)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h3{margin:0 0 10px;font-size:14px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric b{display:block;font-size:23px}.metric small{color:var(--muted);font-size:11px}.chart{height:130px;display:flex;align-items:end;gap:7px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.chart-bar{width:70%;max-width:28px;background:linear-gradient(180deg,var(--blue),#315c91);border-radius:7px 7px 2px 2px;min-height:2px}.chart-col small{font-size:9px;color:var(--muted)}
+.view{display:none}.view.active{display:block}.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.daypick{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:8px 1px;text-align:center;font-size:10px}.daypick b{display:block;color:var(--ink);font-size:14px}.daypick.active{background:#1b3a5e;border-color:var(--blue);color:#cfe6ff}.daypick.today b{color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h3{margin:0 0 10px;font-size:14px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric b{display:block;font-size:23px}.metric small{color:var(--muted);font-size:11px}.chart{height:130px;display:flex;align-items:end;gap:7px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.chart-bar{width:70%;max-width:28px;background:linear-gradient(180deg,var(--blue),#315c91);border-radius:7px 7px 2px 2px;min-height:2px}
 label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[type=date],input[type=text],input[type=time]{width:100%;background:#0b1422;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px}
 .modal{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 8px}.sheet .actions button{flex:1}
 .notice{color:var(--muted);font-size:11px;line-height:1.8}.pill{display:inline-block;background:#23364e;color:#b9d8fa;border-radius:20px;padding:3px 9px;font-size:10px}
@@ -35,15 +35,13 @@ label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[typ
 <section id="home" class="view active">
  <div class="datebar"><div><h1 id="todayTitle">امروز</h1><p id="todaySub"></p></div><div class="date-nav"><button class="round" id="prevDay">‹</button><button class="round" id="nextDay">›</button></div></div>
  <div class="hero"><div class="hero-top"><div><div class="eyebrow">عملکرد این روز</div><div class="percent" id="percent">۰٪</div></div><span class="pill" id="dayLabel">برنامه روزانه</span></div><div class="progress"><div class="bar" id="dayBar"></div></div><div class="stats"><div class="stat"><b id="doneCount">۰</b><span>انجام‌شده</span></div><div class="stat"><b id="leftCount">۰</b><span>باقی‌مانده</span></div><div class="stat"><b id="hoursCount">۰</b><span>ساعت برنامه</span></div></div></div>
- <div class="section-title"><h2>برنامه امروز</h2><span id="taskDate"></span></div>
- <div id="taskList"></div>
+ <div class="section-title"><h2>برنامه امروز</h2><span id="taskDate"></span></div><div id="taskList"></div>
  <div class="actions"><button class="primary" id="addTask">＋ افزودن فعالیت</button><button class="secondary" id="resetDay">پاک‌کردن تیک‌ها</button></div>
 </section>
 <section id="week" class="view">
  <div class="datebar"><div><h1>برنامه هفتگی</h1><p>هفته از شنبه تا جمعه</p></div><button class="secondary" id="weekToday">امروز</button></div>
- <div class="weekstrip" id="weekStrip"></div>
- <div class="card"><div class="section-title"><h2 id="weekDayTitle">برنامه روز</h2><span id="weekDate"></span></div><div id="weekTasks"></div></div>
- <div class="notice">برنامه هفتگی از همان زمان‌بندی قبلی ساخته شده است. تیک‌های هر تاریخ مستقل ذخیره می‌شوند.</div>
+ <div class="weekstrip" id="weekStrip"></div><div class="card"><div class="section-title"><h2 id="weekDayTitle">برنامه روز</h2><span id="weekDate"></span></div><div id="weekTasks"></div></div>
+ <div class="notice">زمان‌بندی مطابق برنامه هفتگی جدید تنظیم شده است. تیک‌های هر تاریخ مستقل ذخیره می‌شوند.</div>
 </section>
 <section id="analytics" class="view">
  <div class="datebar"><div><h1>آنالیز عملکرد</h1><p>بر اساس فعالیت‌هایی که ثبت کرده‌ای</p></div></div>
@@ -59,12 +57,7 @@ label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[typ
  <div class="card"><h3>بازنشانی کامل</h3><p class="notice">این کار تمام تیک‌ها و فعالیت‌های اضافه‌شده را پاک می‌کند و قابل برگشت نیست.</p><button class="secondary danger" id="clearAll">حذف تمام اطلاعات برنامه</button></div>
 </section>
 </main>
-<nav class="bottom">
- <button class="nav active" data-view="home"><i>⌂</i>امروز</button>
- <button class="nav" data-view="week"><i>▦</i>هفته</button>
- <button class="nav" data-view="analytics"><i>▥</i>آنالیز</button>
- <button class="nav" data-view="settings"><i>⚙</i>تنظیمات</button>
-</nav>
+<nav class="bottom"><button class="nav active" data-view="home"><i>⌂</i>امروز</button><button class="nav" data-view="week"><i>▦</i>هفته</button><button class="nav" data-view="analytics"><i>▥</i>آنالیز</button><button class="nav" data-view="settings"><i>⚙</i>تنظیمات</button></nav>
 <div class="modal" id="taskModal"><div class="sheet"><h3>افزودن فعالیت</h3><label>عنوان فعالیت</label><input id="newName" type="text" placeholder="مثلاً مطالعه زبان"><label>ساعت شروع (اختیاری)</label><input id="newStart" type="time"><label>ساعت پایان (اختیاری)</label><input id="newEnd" type="time"><div class="actions"><button class="primary" id="saveTask">ذخیره فعالیت</button><button class="secondary" id="closeModal">انصراف</button></div></div></div>
 <script>
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
@@ -78,25 +71,38 @@ const shift=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
 const startWeek=d=>shift(d,-((d.getDay()+1)%7));
 const today=new Date();today.setHours(12,0,0,0);
 let selected=new Date(today), data=load();
+// ترتیب آرایه‌ها: شنبه، یکشنبه، دوشنبه، سه‌شنبه، چهارشنبه، پنجشنبه، جمعه
 const templates=[
-[['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه + رفت‌وآمد']],
-[['07:00','08:30','کار روی پیج'],['09:00','12:30','دانشگاه'],['12:30','13:00','ناهار و استراحت'],['13:00','14:30','کار روی پیج'],['14:30','15:15','بیزینس'],['15:30','19:00','دانشگاه'],['19:00','','وقت آزاد']],
-[['08:30','10:30','کار روی پیج'],['10:30','12:30','بیزینس'],['12:30','14:30','ناهار و استراحت'],['15:00','16:30','دانشگاه'],['17:30','19:30','باشگاه + رفت‌وآمد']],
-[['08:00','10:00','باشگاه + رفت‌وآمد'],['10:30','13:00','کار روی پیج'],['13:00','14:00','ناهار و استراحت'],['14:00','16:00','بیزینس'],['16:00','19:30','زمان انعطاف‌پذیر / کارهای شخصی'],['19:30','','وقت آزاد']],
-[['06:15','','بیدار شدن'],['07:30','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','15:30','بیزینس'],['15:30','17:30','کار روی پیج'],['17:30','19:30','باشگاه + رفت‌وآمد']],
-[['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه + رفت‌وآمد']],
-[['08:00','','بیدار شدن'],['','','صبحانه و استراحت؛ بدون برنامه اجباری'],['12:00','13:30','۱ ساعت و ۳۰ دقیقه کار دلخواه'],['13:30','','کاملاً آزاد']]
+ [['08:00','','بیداری'],['08:30','09:00','آماده‌شدن و صبحانه'],['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه و رفت‌وآمد'],['19:30','','زمان آزاد']],
+ [['08:00','','بیداری'],['08:30','09:00','صبحانه و آماده‌شدن'],['09:00','12:30','دانشگاه'],['12:30','13:00','ناهار'],['13:00','15:00','کار روی پیج'],['15:00','15:20','بیزینس (در صورت نیاز قابل انتقال)'],['15:30','19:00','دانشگاه'],['19:00','','زمان آزاد']],
+ [['08:00','','بیداری'],['08:30','10:30','کار روی پیج'],['10:30','12:30','بیزینس'],['12:30','14:30','ناهار و استراحت'],['15:00','16:30','دانشگاه'],['17:30','19:30','باشگاه و رفت‌وآمد'],['19:30','','زمان آزاد']],
+ [['08:00','','بیداری'],['08:30','10:30','باشگاه و رفت‌وآمد'],['10:30','11:00','استراحت و میان‌وعده'],['11:00','13:30','کار روی پیج'],['13:30','14:30','ناهار و استراحت'],['14:30','16:30','بیزینس'],['16:30','19:30','زمان شناور، کارهای شخصی یا استراحت'],['19:30','','زمان آزاد']],
+ [['06:15','','بیداری'],['06:15','07:30','صبحانه و آماده‌شدن'],['07:30','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','15:30','بیزینس'],['15:30','17:30','کار روی پیج'],['17:30','19:30','باشگاه و رفت‌وآمد'],['19:30','','زمان آزاد']],
+ [['08:00','','بیداری'],['08:30','09:00','صبحانه و آماده‌شدن'],['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه و رفت‌وآمد'],['19:30','','زمان آزاد']],
+ [['08:00','','بیداری'],['08:30','','شروع روز بدون برنامه اجباری؛ دانشگاه و باشگاه تعطیل'],['12:00','13:30','۱ ساعت و ۳۰ دقیقه کار دلخواه (پیج یا بیزینس)'],['13:30','','زمان کاملاً آزاد']]
 ];
-function load(){try{let fresh=localStorage.getItem('ares-planner-v2');if(fresh)return JSON.parse(fresh);let migrated={days:{},custom:{}};let old=JSON.parse(localStorage.getItem('weekly-checklist-fa-v1')||'null');if(Array.isArray(old)){let ws=startWeek(today);old.forEach((arr,i)=>{if(!Array.isArray(arr))return;let d=shift(ws,i),ids=arr.map((v,j)=>v?'t'+i+'-'+j:null).filter(Boolean);if(ids.length)migrated.days[iso(d)]=ids});localStorage.setItem('ares-planner-v2',JSON.stringify(migrated));}return migrated}catch(e){return {days:{},custom:{}}}}
-function save(){try{localStorage.setItem('ares-planner-v2',JSON.stringify(data))}catch(e){alert('فضای ذخیره‌سازی در دسترس نیست. از اطلاعاتت خروجی بگیر.')}renderAll()}
+function load(){
+ try{
+  let fresh=localStorage.getItem('ares-planner-v2');
+  if(fresh){let saved=JSON.parse(fresh);if(!saved.days||!saved.custom)throw new Error('Invalid saved data');
+   // نسخه زمان‌بندی تغییر کرده: تیک فعالیت‌های ثابت قبلی حذف می‌شود تا به فعالیت جدید اشتباه وصل نشود؛ فعالیت‌های شخصی و تیک آن‌ها حفظ می‌شوند.
+   if(saved.scheduleVersion!==2){Object.keys(saved.days).forEach(k=>{saved.days[k]=(saved.days[k]||[]).filter(id=>String(id).startsWith('c'))});saved.scheduleVersion=2;localStorage.setItem('ares-planner-v2',JSON.stringify(saved))}
+   return saved;
+  }
+  let migrated={days:{},custom:{},scheduleVersion:2};let old=JSON.parse(localStorage.getItem('weekly-checklist-fa-v1')||'null');
+  if(Array.isArray(old)){let ws=startWeek(today);old.forEach((arr,i)=>{if(!Array.isArray(arr))return;let d=shift(ws,i);});}
+  return migrated;
+ }catch(e){return {days:{},custom:{},scheduleVersion:2}}
+}
+function save(){try{data.scheduleVersion=2;localStorage.setItem('ares-planner-v2',JSON.stringify(data))}catch(e){alert('فضای ذخیره‌سازی در دسترس نیست. از اطلاعاتت خروجی بگیر.')}renderAll()}
 function dowIndex(d){return (d.getDay()+1)%7}
 function tasksFor(d){let key=iso(d),base=templates[dowIndex(d)].map((t,i)=>({id:'t'+dowIndex(d)+'-'+i,name:t[2],start:t[0],end:t[1]}));return base.concat(data.custom[key]||[])}
 function checkedSet(key){return new Set(data.days[key]||[])}
 function duration(t){if(!t.start||!t.end)return 0;let [h,m]=t.start.split(':').map(Number),[eh,em]=t.end.split(':').map(Number);let v=(eh*60+em)-(h*60+m);if(v<0)v+=1440;return Math.max(0,v/60)}
 function statsFor(d){let ts=tasksFor(d),done=checkedSet(iso(d));let n=ts.filter(t=>done.has(t.id)).length;return {total:ts.length,done:n,pct:ts.length?Math.round(n/ts.length*100):0,planned:ts.reduce((s,t)=>s+duration(t),0),hours:ts.filter(t=>done.has(t.id)).reduce((s,t)=>s+duration(t),0)}}
 function renderTasks(container,d){let ts=tasksFor(d),done=checkedSet(iso(d));container.innerHTML='';if(!ts.length){container.innerHTML='<div class="empty">برای این روز فعالیتی ثبت نشده</div>';return}
-ts.forEach(t=>{let el=document.createElement('label');el.className='task'+(done.has(t.id)?' done':'');let time=t.start?(t.start+(t.end?' – '+t.end:'')):'بدون ساعت';el.innerHTML=`<input type="checkbox" ${done.has(t.id)?'checked':''}><div class="task-info"><div class="task-time">${time}</div><div class="task-name"></div></div>${t.id.startsWith('c')?'<button class="round remove" aria-label="حذف">×</button>':''}`;el.querySelector('.task-name').textContent=t.name;el.querySelector('input').addEventListener('change',e=>{let a=new Set(data.days[iso(d)]||[]);e.target.checked?a.add(t.id):a.delete(t.id);data.days[iso(d)]=[...a];save()});let rm=el.querySelector('.remove');if(rm)rm.addEventListener('click',e=>{e.preventDefault();if(confirm('این فعالیت حذف شود؟')){data.custom[iso(d)]=(data.custom[iso(d)]||[]).filter(x=>x.id!==t.id);save()}});container.appendChild(el)})}
-function renderHome(){let s=statsFor(selected),key=iso(selected);document.getElementById('todayTitle').textContent=iso(selected)===iso(today)?'امروز':weekday[selected.getDay()];document.getElementById('todaySub').textContent=fmtDate(selected);document.getElementById('taskDate').textContent=fmtDate(selected);document.getElementById('percent').textContent=fa(s.pct)+'٪';document.getElementById('dayBar').style.width=s.pct+'%';document.getElementById('doneCount').textContent=fa(s.done);document.getElementById('leftCount').textContent=fa(s.total-s.done);document.getElementById('hoursCount').textContent=fa(Math.round(s.planned*10)/10);renderTasks(document.getElementById('taskList'),selected)}
+ ts.forEach(t=>{let el=document.createElement('label');el.className='task'+(done.has(t.id)?' done':'');let time=t.start?(t.start+(t.end?' – '+t.end:'')):'بدون ساعت';el.innerHTML=`<input type="checkbox" ${done.has(t.id)?'checked':''}><div class="task-info"><div class="task-time">${time}</div><div class="task-name"></div></div>${t.id.startsWith('c')?'<button class="round remove" aria-label="حذف">×</button>':''}`;el.querySelector('.task-name').textContent=t.name;el.querySelector('input').addEventListener('change',e=>{let a=new Set(data.days[iso(d)]||[]);e.target.checked?a.add(t.id):a.delete(t.id);data.days[iso(d)]=[...a];save()});let rm=el.querySelector('.remove');if(rm)rm.addEventListener('click',e=>{e.preventDefault();if(confirm('این فعالیت حذف شود؟')){data.custom[iso(d)]=(data.custom[iso(d)]||[]).filter(x=>x.id!==t.id);save()}});container.appendChild(el)})}
+function renderHome(){let s=statsFor(selected);document.getElementById('todayTitle').textContent=iso(selected)===iso(today)?'امروز':weekday[selected.getDay()];document.getElementById('todaySub').textContent=fmtDate(selected);document.getElementById('taskDate').textContent=fmtDate(selected);document.getElementById('percent').textContent=fa(s.pct)+'٪';document.getElementById('dayBar').style.width=s.pct+'%';document.getElementById('doneCount').textContent=fa(s.done);document.getElementById('leftCount').textContent=fa(s.total-s.done);document.getElementById('hoursCount').textContent=fa(Math.round(s.planned*10)/10);renderTasks(document.getElementById('taskList'),selected)}
 function renderWeek(){let start=startWeek(selected),strip=document.getElementById('weekStrip');strip.innerHTML='';for(let i=0;i<7;i++){let d=shift(start,i),s=statsFor(d),b=document.createElement('button');b.className='daypick'+(iso(d)===iso(selected)?' active':'')+(iso(d)===iso(today)?' today':'');b.innerHTML=`${shortDays[i]}<b>${fa(d.getDate())}</b><small>${fa(s.pct)}٪</small>`;b.onclick=()=>{selected=d;renderAll()};strip.appendChild(b)}document.getElementById('weekDayTitle').textContent=weekday[selected.getDay()];document.getElementById('weekDate').textContent=fmtDate(selected);renderTasks(document.getElementById('weekTasks'),selected)}
 function monthBounds(d){let p=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(d),y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value;let a=new Date(d),b=new Date(d);while(true){let z=shift(a,-1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;a=z}while(true){let z=shift(b,1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;b=z}return [a,b]}
 function rangeStats(a,b){let total=0,done=0,days=0,hours=0;let end=b>today?today:b;for(let d=new Date(a);d<=end;d=shift(d,1)){let s=statsFor(d);if(s.total){total+=s.total;done+=s.done;if(s.done)days++;hours+=s.hours}}return {total,done,days,hours,pct:total?Math.round(done/total*100):0}}
@@ -108,7 +114,7 @@ const modal=document.getElementById('taskModal');document.getElementById('addTas
 document.getElementById('resetDay').onclick=()=>{if(confirm('تیک‌های این روز پاک شوند؟')){delete data.days[iso(selected)];save()}};
 document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ares-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
 document.getElementById('importData').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.custom)throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){data=x;save();alert('بازیابی انجام شد')}}catch(err){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)};
-document.getElementById('clearAll').onclick=()=>{if(confirm('همه سوابق و فعالیت‌های اضافه‌شده برای همیشه پاک شوند؟')){data={days:{},custom:{}};save()}};
+document.getElementById('clearAll').onclick=()=>{if(confirm('همه سوابق و فعالیت‌های اضافه‌شده برای همیشه پاک شوند؟')){data={days:{},custom:{},scheduleVersion:2};save()}};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
 </script>
