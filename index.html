@@ -2,106 +2,114 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171717">
-<title>برنامه هفتگی من</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARES Planner">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>ARES | برنامه شخصی</title>
 <style>
-:root{color-scheme:light;--bg:#f5f5f5;--card:#fff;--ink:#202020;--muted:#777;--line:#e8e8e8;--accent:#a32632;--soft:#f8ecee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-header{background:#171717;color:#fff;padding:22px 18px 18px}header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#ccc;font-size:13px}
-main{max-width:760px;margin:auto;padding:14px}
-.progress{background:var(--card);border-radius:14px;padding:14px;margin:0 0 14px;box-shadow:0 2px 10px #00000008}
-.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
-.track{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
-.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
-.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;white-space:nowrap;font:inherit;font-size:13px}
-.tab.active{background:#171717;color:#fff;border-color:#171717}
-.day{display:none}.day.active{display:block}
-.dayhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px}.dayhead h2{font-size:19px;margin:0}.tag{font-size:11px;color:var(--accent);background:var(--soft);padding:3px 9px;border-radius:20px}
-.item{display:flex;gap:11px;align-items:flex-start;background:var(--card);padding:12px;border-radius:12px;margin:8px 0;border:1px solid var(--line)}
-.item input{width:21px;height:21px;accent-color:var(--accent);margin:4px 0 0;flex:0 0 auto}
-.item.done .task,.item.done .time{text-decoration:line-through;color:#999}
-.details{min-width:0;flex:1}.time{font-size:12px;color:var(--accent);font-weight:700;direction:ltr;text-align:right}.task{font-size:14px;font-weight:600}.note{font-size:11px;color:var(--muted)}
-.actions{display:flex;gap:8px;margin:15px 0 6px}.actions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:12px}
-footer{color:var(--muted);font-size:11px;text-align:center;padding:18px 5px}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#1d1d1d;--ink:#eee;--muted:#aaa;--line:#333;--soft:#382126}.tabs{background:var(--bg)}.tab{background:#222;color:#eee;border-color:#444}.tab.active{background:#eee;color:#111}.track{background:#383838}.actions button{background:#222;color:#eee;border-color:#444}}
+:root{--bg:#090f1b;--panel:#111b2b;--panel2:#172337;--line:#26364d;--ink:#f3f6fb;--muted:#91a0b5;--blue:#58a6ff;--red:#e34d63;--green:#43c59e;--gold:#e5b65c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2b46 0%,var(--bg) 48%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input{font:inherit}button{cursor:pointer}header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px}.brand img{width:45px;height:45px;border-radius:13px;object-fit:cover}.brand b{font-size:17px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.live{font-size:11px;color:var(--green);border:1px solid #28634f;border-radius:20px;padding:4px 9px}
+main{max-width:760px;margin:auto;padding:0 15px}.datebar{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 14px}.datebar h1{font-size:22px;margin:0}.datebar p{color:var(--muted);font-size:12px;margin:2px 0}.date-nav{display:flex;gap:7px}.round{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:7px 12px}
+.hero{background:linear-gradient(135deg,#172943,#101a2a);border:1px solid #2c4566;border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:0 12px 30px #0003}.hero-top{display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:11px;color:#a8bdd8}.percent{font-size:28px;font-weight:800;color:#fff}.progress{height:8px;background:#29384d;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:20px;transition:width .25s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffff0b;border-radius:12px;padding:9px;text-align:center}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 9px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
+.task{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.task input{appearance:none;width:22px;height:22px;border:2px solid #536781;border-radius:7px;flex:none;margin:0;position:relative}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";position:absolute;color:#07130f;font-weight:900;left:4px;top:-2px}.task.done{opacity:.62}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-info{min-width:0;flex:1}.task-time{font-size:11px;color:var(--blue);direction:ltr;text-align:right}.task-name{font-size:14px;font-weight:650}.task-note{font-size:10px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.primary{border:0;background:linear-gradient(135deg,#2776c8,#4b9cf1);color:white;border-radius:12px;padding:10px 14px;font-weight:700}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:9px 12px}.danger{color:#ff8795}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}.nav{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 2px}.nav i{display:block;font-style:normal;font-size:19px}.nav.active{color:var(--blue)}
+.view{display:none}.view.active{display:block}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.daypick{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:8px 1px;text-align:center;font-size:10px}.daypick b{display:block;color:var(--ink);font-size:14px}.daypick.active{background:#1b3a5e;border-color:var(--blue);color:#cfe6ff}.daypick.today b{color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h3{margin:0 0 10px;font-size:14px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric b{display:block;font-size:23px}.metric small{color:var(--muted);font-size:11px}.chart{height:130px;display:flex;align-items:end;gap:7px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.chart-bar{width:70%;max-width:28px;background:linear-gradient(180deg,var(--blue),#315c91);border-radius:7px 7px 2px 2px;min-height:2px}.chart-col small{font-size:9px;color:var(--muted)}
+label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[type=date],input[type=text],input[type=time]{width:100%;background:#0b1422;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px}
+.modal{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 8px}.sheet .actions button{flex:1}
+.notice{color:var(--muted);font-size:11px;line-height:1.8}.pill{display:inline-block;background:#23364e;color:#b9d8fa;border-radius:20px;padding:3px 9px;font-size:10px}
+@media(min-width:650px){main{padding:0 22px}.task{padding:14px}}
 </style>
 </head>
 <body>
-<header><h1>برنامه هفتگی من</h1><p>چک‌لیست روزانه · تیک‌ها روی همین گوشی ذخیره می‌شوند</p></header>
+<header><div class="brand"><img src="icon.png" alt="ARES"><div><b>ARES PLANNER</b><small>PERSONAL PERFORMANCE</small></div></div><span class="live">● PERSONAL</span></header>
 <main>
-<section class="progress"><div class="progress-top"><span>پیشرفت امروز</span><span id="count">۰ از ۰</span></div><div class="track"><div class="bar" id="bar"></div></div></section>
-<nav class="tabs" id="tabs"></nav>
-<div id="days">
-<section class="day" data-day="شنبه"><div class="dayhead"><h2>شنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۶:۰۰</div><div class="task">کار روی پیج</div><div class="note">۲ ساعت و ۳۰ دقیقه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۷:۰۰</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+<section id="home" class="view active">
+ <div class="datebar"><div><h1 id="todayTitle">امروز</h1><p id="todaySub"></p></div><div class="date-nav"><button class="round" id="prevDay">‹</button><button class="round" id="nextDay">›</button></div></div>
+ <div class="hero"><div class="hero-top"><div><div class="eyebrow">عملکرد این روز</div><div class="percent" id="percent">۰٪</div></div><span class="pill" id="dayLabel">برنامه روزانه</span></div><div class="progress"><div class="bar" id="dayBar"></div></div><div class="stats"><div class="stat"><b id="doneCount">۰</b><span>انجام‌شده</span></div><div class="stat"><b id="leftCount">۰</b><span>باقی‌مانده</span></div><div class="stat"><b id="hoursCount">۰</b><span>ساعت برنامه</span></div></div></div>
+ <div class="section-title"><h2>برنامه امروز</h2><span id="taskDate"></span></div>
+ <div id="taskList"></div>
+ <div class="actions"><button class="primary" id="addTask">＋ افزودن فعالیت</button><button class="secondary" id="resetDay">پاک‌کردن تیک‌ها</button></div>
 </section>
-<section class="day" data-day="یکشنبه"><div class="dayhead"><h2>یکشنبه</h2><span class="tag">دو نوبت دانشگاه</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۷:۰۰ – ۰۸:۳۰</div><div class="task">کار روی پیج</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۰۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۰۰ – ۱۴:۳۰</div><div class="task">کار روی پیج</div><div class="note">مجموع کار پیج: ۳ ساعت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۴:۳۰ – ۱۵:۱۵</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۳۰ – ۱۹:۰۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۹:۰۰ به بعد</div><div class="task">وقت آزاد</div></div></div>
+<section id="week" class="view">
+ <div class="datebar"><div><h1>برنامه هفتگی</h1><p>هفته از شنبه تا جمعه</p></div><button class="secondary" id="weekToday">امروز</button></div>
+ <div class="weekstrip" id="weekStrip"></div>
+ <div class="card"><div class="section-title"><h2 id="weekDayTitle">برنامه روز</h2><span id="weekDate"></span></div><div id="weekTasks"></div></div>
+ <div class="notice">برنامه هفتگی از همان زمان‌بندی قبلی ساخته شده است. تیک‌های هر تاریخ مستقل ذخیره می‌شوند.</div>
 </section>
-<section class="day" data-day="دوشنبه"><div class="dayhead"><h2>دوشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۳۰ – ۱۰:۳۰</div><div class="task">کار روی پیج</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۰:۳۰ – ۱۲:۳۰</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۴:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۰۰ – ۱۶:۳۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+<section id="analytics" class="view">
+ <div class="datebar"><div><h1>آنالیز عملکرد</h1><p>بر اساس فعالیت‌هایی که ثبت کرده‌ای</p></div></div>
+ <div class="card"><h3>گزارش روزانه</h3><div class="metric-grid"><div class="metric"><b id="aDayPct">۰٪</b><small>درصد انجام امروز</small></div><div class="metric"><b id="aDayDone">۰/۰</b><small>فعالیت انجام‌شده</small></div></div></div>
+ <div class="card"><h3>گزارش این هفته <span class="pill" id="weekRange"></span></h3><div class="metric-grid"><div class="metric"><b id="aWeekPct">۰٪</b><small>میانگین پایبندی</small></div><div class="metric"><b id="aWeekDone">۰/۰</b><small>فعالیت انجام‌شده</small></div><div class="metric"><b id="aWeekDays">۰</b><small>روزهای فعال</small></div><div class="metric"><b id="aWeekHours">۰</b><small>ساعت انجام‌شده تخمینی</small></div></div><div class="chart" id="weekChart"></div></div>
+ <div class="card"><h3>گزارش این ماه <span class="pill" id="monthLabel"></span></h3><div class="metric-grid"><div class="metric"><b id="aMonthPct">۰٪</b><small>میانگین پایبندی</small></div><div class="metric"><b id="aMonthDone">۰/۰</b><small>فعالیت انجام‌شده</small></div><div class="metric"><b id="aMonthDays">۰</b><small>روزهای دارای فعالیت</small></div><div class="metric"><b id="aMonthHours">۰</b><small>ساعت انجام‌شده تخمینی</small></div></div></div>
+ <p class="notice">آمار فقط از روزهایی محاسبه می‌شود که برایشان فعالیت ثبت شده است. ساعت‌ها بر اساس بازه‌های زمانی برنامه تخمین زده می‌شوند؛ فعالیت بدون ساعت در محاسبه ساعت نمی‌آید.</p>
 </section>
-<section class="day" data-day="سه‌شنبه"><div class="dayhead"><h2>سه‌شنبه</h2><span class="tag">باشگاه صبح</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۰۰ – ۱۰:۰۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">بلافاصله بعد از بیدار شدن</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۰:۳۰ – ۱۳:۰۰</div><div class="task">کار روی پیج</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۰۰ – ۱۴:۰۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۴:۰۰ – ۱۶:۰۰</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۹:۳۰</div><div class="task">زمان انعطاف‌پذیر / کارهای شخصی</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۹:۳۰ به بعد</div><div class="task">وقت آزاد</div></div></div>
+<section id="settings" class="view">
+ <div class="datebar"><div><h1>تنظیمات</h1><p>مدیریت اطلاعات شخصی برنامه</p></div></div>
+ <div class="card"><h3>پشتیبان‌گیری</h3><p class="notice">برای جلوگیری از پاک‌شدن سوابق، هر چند وقت یک‌بار از اطلاعاتت خروجی بگیر.</p><div class="actions"><button class="primary" id="exportData">خروجی گرفتن از اطلاعات</button><button class="secondary" id="importData">بازیابی فایل پشتیبان</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
+ <div class="card"><h3>ذخیره‌سازی</h3><p class="notice">اطلاعات روی همین مرورگر و همین آیفون ذخیره می‌شود. پاک‌کردن داده‌های Safari یا حذف اطلاعات سایت ممکن است سوابق را پاک کند. GitHub میزبان فایل برنامه است و به تیک‌ها و گزارش‌های تو دسترسی ندارد.</p><span class="pill">ذخیره‌سازی محلی فعال</span></div>
+ <div class="card"><h3>بازنشانی کامل</h3><p class="notice">این کار تمام تیک‌ها و فعالیت‌های اضافه‌شده را پاک می‌کند و قابل برگشت نیست.</p><button class="secondary danger" id="clearAll">حذف تمام اطلاعات برنامه</button></div>
 </section>
-<section class="day" data-day="چهارشنبه"><div class="dayhead"><h2>چهارشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۶:۱۵</div><div class="task">بیدار شدن</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۷:۳۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۵:۳۰</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۳۰ – ۱۷:۳۰</div><div class="task">کار روی پیج</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
-</section>
-<section class="day" data-day="پنجشنبه"><div class="dayhead"><h2>پنجشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۶:۰۰</div><div class="task">کار روی پیج</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۷:۰۰</div><div class="task">بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
-</section>
-<section class="day" data-day="جمعه"><div class="dayhead"><h2>جمعه</h2><span class="tag">استراحت</span></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۰۰</div><div class="task">بیدار شدن</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">صبح تا ۱۲:۰۰</div><div class="task">صبحانه و استراحت؛ بدون برنامه اجباری</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۰۰ – ۱۳:۳۰</div><div class="task">۱ ساعت و ۳۰ دقیقه کار دلخواه</div><div class="note">هر کاری که خودت ترجیح می‌دهی: پیج یا بیزینس</div></div></div>
-<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ به بعد</div><div class="task">کاملاً آزاد</div></div></div>
-</section>
-</div>
-<div class="actions"><button id="reset">پاک کردن تیک‌های این روز</button><button id="all">تیک زدن همه موارد این روز</button></div>
-<footer>اطلاعات تیک‌ها در حافظه همین مرورگر ذخیره می‌شود. برای حفظ آن، صفحه را با همان مرورگر باز کن.</footer>
 </main>
+<nav class="bottom">
+ <button class="nav active" data-view="home"><i>⌂</i>امروز</button>
+ <button class="nav" data-view="week"><i>▦</i>هفته</button>
+ <button class="nav" data-view="analytics"><i>▥</i>آنالیز</button>
+ <button class="nav" data-view="settings"><i>⚙</i>تنظیمات</button>
+</nav>
+<div class="modal" id="taskModal"><div class="sheet"><h3>افزودن فعالیت</h3><label>عنوان فعالیت</label><input id="newName" type="text" placeholder="مثلاً مطالعه زبان"><label>ساعت شروع (اختیاری)</label><input id="newStart" type="time"><label>ساعت پایان (اختیاری)</label><input id="newEnd" type="time"><div class="actions"><button class="primary" id="saveTask">ذخیره فعالیت</button><button class="secondary" id="closeModal">انصراف</button></div></div></div>
 <script>
-const names=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
-const tabs=document.getElementById('tabs'), sections=[...document.querySelectorAll('.day')];
-let active=0;
-names.forEach((n,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' active':'');b.textContent=n;b.onclick=()=>show(i);tabs.appendChild(b)});
-function show(i){active=i;document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('active',j===i));sections.forEach((s,j)=>s.classList.toggle('active',j===i));update()}
-const key='weekly-checklist-fa-v1';
-function save(){const state=sections.map(s=>[...s.querySelectorAll('input')].map(x=>x.checked));try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}update()}
-function update(){const inputs=[...sections[active].querySelectorAll('input')],done=inputs.filter(x=>x.checked).length;document.getElementById('count').textContent=done+' از '+inputs.length;document.getElementById('bar').style.width=(inputs.length?done/inputs.length*100:0)+'%';sections.forEach(s=>s.querySelectorAll('.item').forEach(it=>it.classList.toggle('done',it.querySelector('input').checked)))}
-try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old)sections.forEach((s,i)=>s.querySelectorAll('input').forEach((x,j)=>x.checked=!!(old[i]&&old[i][j])))}catch(e){}
-sections.forEach(s=>s.querySelectorAll('input').forEach(x=>x.addEventListener('change',save)));
-document.getElementById('reset').onclick=()=>{sections[active].querySelectorAll('input').forEach(x=>x.checked=false);save()};
-document.getElementById('all').onclick=()=>{sections[active].querySelectorAll('input').forEach(x=>x.checked=true);save()};
-show(0);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const fmtDate=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(d);
+const weekday=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const shortDays=['ش','ی','د','س','چ','پ','ج'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const shift=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+const startWeek=d=>shift(d,-((d.getDay()+1)%7));
+const today=new Date();today.setHours(12,0,0,0);
+let selected=new Date(today), data=load();
+const templates=[
+[['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه + رفت‌وآمد']],
+[['07:00','08:30','کار روی پیج'],['09:00','12:30','دانشگاه'],['12:30','13:00','ناهار و استراحت'],['13:00','14:30','کار روی پیج'],['14:30','15:15','بیزینس'],['15:30','19:00','دانشگاه'],['19:00','','وقت آزاد']],
+[['08:30','10:30','کار روی پیج'],['10:30','12:30','بیزینس'],['12:30','14:30','ناهار و استراحت'],['15:00','16:30','دانشگاه'],['17:30','19:30','باشگاه + رفت‌وآمد']],
+[['08:00','10:00','باشگاه + رفت‌وآمد'],['10:30','13:00','کار روی پیج'],['13:00','14:00','ناهار و استراحت'],['14:00','16:00','بیزینس'],['16:00','19:30','زمان انعطاف‌پذیر / کارهای شخصی'],['19:30','','وقت آزاد']],
+[['06:15','','بیدار شدن'],['07:30','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','15:30','بیزینس'],['15:30','17:30','کار روی پیج'],['17:30','19:30','باشگاه + رفت‌وآمد']],
+[['09:00','12:30','دانشگاه'],['12:30','13:30','ناهار و استراحت'],['13:30','16:00','کار روی پیج'],['16:00','17:00','بیزینس'],['17:30','19:30','باشگاه + رفت‌وآمد']],
+[['08:00','','بیدار شدن'],['','','صبحانه و استراحت؛ بدون برنامه اجباری'],['12:00','13:30','۱ ساعت و ۳۰ دقیقه کار دلخواه'],['13:30','','کاملاً آزاد']]
+];
+function load(){try{let fresh=localStorage.getItem('ares-planner-v2');if(fresh)return JSON.parse(fresh);let migrated={days:{},custom:{}};let old=JSON.parse(localStorage.getItem('weekly-checklist-fa-v1')||'null');if(Array.isArray(old)){let ws=startWeek(today);old.forEach((arr,i)=>{if(!Array.isArray(arr))return;let d=shift(ws,i),ids=arr.map((v,j)=>v?'t'+i+'-'+j:null).filter(Boolean);if(ids.length)migrated.days[iso(d)]=ids});localStorage.setItem('ares-planner-v2',JSON.stringify(migrated));}return migrated}catch(e){return {days:{},custom:{}}}}
+function save(){try{localStorage.setItem('ares-planner-v2',JSON.stringify(data))}catch(e){alert('فضای ذخیره‌سازی در دسترس نیست. از اطلاعاتت خروجی بگیر.')}renderAll()}
+function dowIndex(d){return (d.getDay()+1)%7}
+function tasksFor(d){let key=iso(d),base=templates[dowIndex(d)].map((t,i)=>({id:'t'+dowIndex(d)+'-'+i,name:t[2],start:t[0],end:t[1]}));return base.concat(data.custom[key]||[])}
+function checkedSet(key){return new Set(data.days[key]||[])}
+function duration(t){if(!t.start||!t.end)return 0;let [h,m]=t.start.split(':').map(Number),[eh,em]=t.end.split(':').map(Number);let v=(eh*60+em)-(h*60+m);if(v<0)v+=1440;return Math.max(0,v/60)}
+function statsFor(d){let ts=tasksFor(d),done=checkedSet(iso(d));let n=ts.filter(t=>done.has(t.id)).length;return {total:ts.length,done:n,pct:ts.length?Math.round(n/ts.length*100):0,planned:ts.reduce((s,t)=>s+duration(t),0),hours:ts.filter(t=>done.has(t.id)).reduce((s,t)=>s+duration(t),0)}}
+function renderTasks(container,d){let ts=tasksFor(d),done=checkedSet(iso(d));container.innerHTML='';if(!ts.length){container.innerHTML='<div class="empty">برای این روز فعالیتی ثبت نشده</div>';return}
+ts.forEach(t=>{let el=document.createElement('label');el.className='task'+(done.has(t.id)?' done':'');let time=t.start?(t.start+(t.end?' – '+t.end:'')):'بدون ساعت';el.innerHTML=`<input type="checkbox" ${done.has(t.id)?'checked':''}><div class="task-info"><div class="task-time">${time}</div><div class="task-name"></div></div>${t.id.startsWith('c')?'<button class="round remove" aria-label="حذف">×</button>':''}`;el.querySelector('.task-name').textContent=t.name;el.querySelector('input').addEventListener('change',e=>{let a=new Set(data.days[iso(d)]||[]);e.target.checked?a.add(t.id):a.delete(t.id);data.days[iso(d)]=[...a];save()});let rm=el.querySelector('.remove');if(rm)rm.addEventListener('click',e=>{e.preventDefault();if(confirm('این فعالیت حذف شود؟')){data.custom[iso(d)]=(data.custom[iso(d)]||[]).filter(x=>x.id!==t.id);save()}});container.appendChild(el)})}
+function renderHome(){let s=statsFor(selected),key=iso(selected);document.getElementById('todayTitle').textContent=iso(selected)===iso(today)?'امروز':weekday[selected.getDay()];document.getElementById('todaySub').textContent=fmtDate(selected);document.getElementById('taskDate').textContent=fmtDate(selected);document.getElementById('percent').textContent=fa(s.pct)+'٪';document.getElementById('dayBar').style.width=s.pct+'%';document.getElementById('doneCount').textContent=fa(s.done);document.getElementById('leftCount').textContent=fa(s.total-s.done);document.getElementById('hoursCount').textContent=fa(Math.round(s.planned*10)/10);renderTasks(document.getElementById('taskList'),selected)}
+function renderWeek(){let start=startWeek(selected),strip=document.getElementById('weekStrip');strip.innerHTML='';for(let i=0;i<7;i++){let d=shift(start,i),s=statsFor(d),b=document.createElement('button');b.className='daypick'+(iso(d)===iso(selected)?' active':'')+(iso(d)===iso(today)?' today':'');b.innerHTML=`${shortDays[i]}<b>${fa(d.getDate())}</b><small>${fa(s.pct)}٪</small>`;b.onclick=()=>{selected=d;renderAll()};strip.appendChild(b)}document.getElementById('weekDayTitle').textContent=weekday[selected.getDay()];document.getElementById('weekDate').textContent=fmtDate(selected);renderTasks(document.getElementById('weekTasks'),selected)}
+function monthBounds(d){let p=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(d),y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value;let a=new Date(d),b=new Date(d);while(true){let z=shift(a,-1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;a=z}while(true){let z=shift(b,1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;b=z}return [a,b]}
+function rangeStats(a,b){let total=0,done=0,days=0,hours=0;let end=b>today?today:b;for(let d=new Date(a);d<=end;d=shift(d,1)){let s=statsFor(d);if(s.total){total+=s.total;done+=s.done;if(s.done)days++;hours+=s.hours}}return {total,done,days,hours,pct:total?Math.round(done/total*100):0}}
+function renderAnalytics(){let day=statsFor(today),ws=startWeek(today),we=shift(ws,6),w=rangeStats(ws,we),[ms,me]=monthBounds(today),m=rangeStats(ms,me);document.getElementById('aDayPct').textContent=fa(day.pct)+'٪';document.getElementById('aDayDone').textContent=fa(day.done)+'/'+fa(day.total);document.getElementById('weekRange').textContent=fmtDate(ws)+' تا '+fmtDate(we);document.getElementById('aWeekPct').textContent=fa(w.pct)+'٪';document.getElementById('aWeekDone').textContent=fa(w.done)+'/'+fa(w.total);document.getElementById('aWeekDays').textContent=fa(w.days);document.getElementById('aWeekHours').textContent=fa(Math.round(w.hours*10)/10);document.getElementById('monthLabel').textContent=fmtDate(today).replace(/[۰-۹0-9]+/g,'').trim();document.getElementById('aMonthPct').textContent=fa(m.pct)+'٪';document.getElementById('aMonthDone').textContent=fa(m.done)+'/'+fa(m.total);document.getElementById('aMonthDays').textContent=fa(m.days);document.getElementById('aMonthHours').textContent=fa(Math.round(m.hours*10)/10);let chart=document.getElementById('weekChart');chart.innerHTML='';for(let i=0;i<7;i++){let d=shift(ws,i),s=statsFor(d),c=document.createElement('div');c.className='chart-col';c.innerHTML=`<div class="chart-bar" style="height:${s.pct}%"></div><small>${shortDays[i]}</small>`;chart.appendChild(c)}}
+function renderAll(){renderHome();renderWeek();renderAnalytics()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));renderAll()});
+document.getElementById('prevDay').onclick=()=>{selected=shift(selected,-1);renderAll()};document.getElementById('nextDay').onclick=()=>{selected=shift(selected,1);renderAll()};document.getElementById('weekToday').onclick=()=>{selected=new Date(today);renderAll()};
+const modal=document.getElementById('taskModal');document.getElementById('addTask').onclick=()=>{document.getElementById('newName').value='';document.getElementById('newStart').value='';document.getElementById('newEnd').value='';modal.classList.add('show')};document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');document.getElementById('saveTask').onclick=()=>{let name=document.getElementById('newName').value.trim();if(!name){alert('عنوان فعالیت را وارد کن');return}let key=iso(selected);data.custom[key]=data.custom[key]||[];data.custom[key].push({id:'c'+Date.now(),name,start:document.getElementById('newStart').value,end:document.getElementById('newEnd').value});modal.classList.remove('show');save()};
+document.getElementById('resetDay').onclick=()=>{if(confirm('تیک‌های این روز پاک شوند؟')){delete data.days[iso(selected)];save()}};
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ares-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importData').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.custom)throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){data=x;save();alert('بازیابی انجام شد')}}catch(err){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)};
+document.getElementById('clearAll').onclick=()=>{if(confirm('همه سوابق و فعالیت‌های اضافه‌شده برای همیشه پاک شوند؟')){data={days:{},custom:{}};save()}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderAll();
 </script>
 </body></html>
