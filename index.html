@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>برنامه هفتگی من</title>
+<style>
+:root{color-scheme:light;--bg:#f5f5f5;--card:#fff;--ink:#202020;--muted:#777;--line:#e8e8e8;--accent:#a32632;--soft:#f8ecee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:#171717;color:#fff;padding:22px 18px 18px}header h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#ccc;font-size:13px}
+main{max-width:760px;margin:auto;padding:14px}
+.progress{background:var(--card);border-radius:14px;padding:14px;margin:0 0 14px;box-shadow:0 2px 10px #00000008}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.track{height:9px;background:#eee;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 14px;white-space:nowrap;font:inherit;font-size:13px}
+.tab.active{background:#171717;color:#fff;border-color:#171717}
+.day{display:none}.day.active{display:block}
+.dayhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px}.dayhead h2{font-size:19px;margin:0}.tag{font-size:11px;color:var(--accent);background:var(--soft);padding:3px 9px;border-radius:20px}
+.item{display:flex;gap:11px;align-items:flex-start;background:var(--card);padding:12px;border-radius:12px;margin:8px 0;border:1px solid var(--line)}
+.item input{width:21px;height:21px;accent-color:var(--accent);margin:4px 0 0;flex:0 0 auto}
+.item.done .task,.item.done .time{text-decoration:line-through;color:#999}
+.details{min-width:0;flex:1}.time{font-size:12px;color:var(--accent);font-weight:700;direction:ltr;text-align:right}.task{font-size:14px;font-weight:600}.note{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px;margin:15px 0 6px}.actions button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:12px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:18px 5px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#1d1d1d;--ink:#eee;--muted:#aaa;--line:#333;--soft:#382126}.tabs{background:var(--bg)}.tab{background:#222;color:#eee;border-color:#444}.tab.active{background:#eee;color:#111}.track{background:#383838}.actions button{background:#222;color:#eee;border-color:#444}}
+</style>
+</head>
+<body>
+<header><h1>برنامه هفتگی من</h1><p>چک‌لیست روزانه · تیک‌ها روی همین گوشی ذخیره می‌شوند</p></header>
+<main>
+<section class="progress"><div class="progress-top"><span>پیشرفت امروز</span><span id="count">۰ از ۰</span></div><div class="track"><div class="bar" id="bar"></div></div></section>
+<nav class="tabs" id="tabs"></nav>
+<div id="days">
+<section class="day" data-day="شنبه"><div class="dayhead"><h2>شنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۶:۰۰</div><div class="task">کار روی پیج</div><div class="note">۲ ساعت و ۳۰ دقیقه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۷:۰۰</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="یکشنبه"><div class="dayhead"><h2>یکشنبه</h2><span class="tag">دو نوبت دانشگاه</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۷:۰۰ – ۰۸:۳۰</div><div class="task">کار روی پیج</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۰۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۰۰ – ۱۴:۳۰</div><div class="task">کار روی پیج</div><div class="note">مجموع کار پیج: ۳ ساعت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۴:۳۰ – ۱۵:۱۵</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۳۰ – ۱۹:۰۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۹:۰۰ به بعد</div><div class="task">وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="دوشنبه"><div class="dayhead"><h2>دوشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۳۰ – ۱۰:۳۰</div><div class="task">کار روی پیج</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۰:۳۰ – ۱۲:۳۰</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۴:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۰۰ – ۱۶:۳۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="سه‌شنبه"><div class="dayhead"><h2>سه‌شنبه</h2><span class="tag">باشگاه صبح</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۰۰ – ۱۰:۰۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">بلافاصله بعد از بیدار شدن</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۰:۳۰ – ۱۳:۰۰</div><div class="task">کار روی پیج</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۰۰ – ۱۴:۰۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۴:۰۰ – ۱۶:۰۰</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۹:۳۰</div><div class="task">زمان انعطاف‌پذیر / کارهای شخصی</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۹:۳۰ به بعد</div><div class="task">وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="چهارشنبه"><div class="dayhead"><h2>چهارشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۶:۱۵</div><div class="task">بیدار شدن</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۷:۳۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۵:۳۰</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۵:۳۰ – ۱۷:۳۰</div><div class="task">کار روی پیج</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="پنجشنبه"><div class="dayhead"><h2>پنجشنبه</h2><span class="tag">دانشگاه + باشگاه</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۹:۰۰ – ۱۲:۳۰</div><div class="task">دانشگاه</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۳۰ – ۱۳:۳۰</div><div class="task">ناهار و استراحت</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ – ۱۶:۰۰</div><div class="task">کار روی پیج</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۶:۰۰ – ۱۷:۰۰</div><div class="task">بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۷:۳۰ – ۱۹:۳۰</div><div class="task">باشگاه + رفت‌وآمد</div><div class="note">آخرین فعالیت روز؛ بعد از آن وقت آزاد</div></div></div>
+</section>
+<section class="day" data-day="جمعه"><div class="dayhead"><h2>جمعه</h2><span class="tag">استراحت</span></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۰۸:۰۰</div><div class="task">بیدار شدن</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">صبح تا ۱۲:۰۰</div><div class="task">صبحانه و استراحت؛ بدون برنامه اجباری</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۲:۰۰ – ۱۳:۳۰</div><div class="task">۱ ساعت و ۳۰ دقیقه کار دلخواه</div><div class="note">هر کاری که خودت ترجیح می‌دهی: پیج یا بیزینس</div></div></div>
+<div class="item"><input type="checkbox"><div class="details"><div class="time">۱۳:۳۰ به بعد</div><div class="task">کاملاً آزاد</div></div></div>
+</section>
+</div>
+<div class="actions"><button id="reset">پاک کردن تیک‌های این روز</button><button id="all">تیک زدن همه موارد این روز</button></div>
+<footer>اطلاعات تیک‌ها در حافظه همین مرورگر ذخیره می‌شود. برای حفظ آن، صفحه را با همان مرورگر باز کن.</footer>
+</main>
+<script>
+const names=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const tabs=document.getElementById('tabs'), sections=[...document.querySelectorAll('.day')];
+let active=0;
+names.forEach((n,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' active':'');b.textContent=n;b.onclick=()=>show(i);tabs.appendChild(b)});
+function show(i){active=i;document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('active',j===i));sections.forEach((s,j)=>s.classList.toggle('active',j===i));update()}
+const key='weekly-checklist-fa-v1';
+function save(){const state=sections.map(s=>[...s.querySelectorAll('input')].map(x=>x.checked));try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}update()}
+function update(){const inputs=[...sections[active].querySelectorAll('input')],done=inputs.filter(x=>x.checked).length;document.getElementById('count').textContent=done+' از '+inputs.length;document.getElementById('bar').style.width=(inputs.length?done/inputs.length*100:0)+'%';sections.forEach(s=>s.querySelectorAll('.item').forEach(it=>it.classList.toggle('done',it.querySelector('input').checked)))}
+try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old)sections.forEach((s,i)=>s.querySelectorAll('input').forEach((x,j)=>x.checked=!!(old[i]&&old[i][j])))}catch(e){}
+sections.forEach(s=>s.querySelectorAll('input').forEach(x=>x.addEventListener('change',save)));
+document.getElementById('reset').onclick=()=>{sections[active].querySelectorAll('input').forEach(x=>x.checked=false);save()};
+document.getElementById('all').onclick=()=>{sections[active].querySelectorAll('input').forEach(x=>x.checked=true);save()};
+show(0);
+</script>
+</body></html>
