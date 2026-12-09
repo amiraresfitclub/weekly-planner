@@ -20,12 +20,24 @@ main{max-width:760px;margin:auto;padding:0 15px}.datebar{display:flex;justify-co
 .section-title{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 9px}.section-title h2{font-size:16px;margin:0}.section-title span{font-size:11px;color:var(--muted)}
 .task{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}.task input{appearance:none;width:22px;height:22px;border:2px solid #536781;border-radius:7px;flex:none;margin:0;position:relative}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";position:absolute;color:#07130f;font-weight:900;left:4px;top:-2px}.task.done{opacity:.62}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-info{min-width:0;flex:1}.task-time{font-size:11px;color:var(--blue);direction:ltr;text-align:right}.task-name{font-size:14px;font-weight:650}.task-note{font-size:10px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
 .primary{border:0;background:linear-gradient(135deg,#2776c8,#4b9cf1);color:white;border-radius:12px;padding:10px 14px;font-weight:700}.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:11px;padding:9px 12px}.danger{color:#ff8795}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}.nav{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 2px}.nav i{display:block;font-style:normal;font-size:19px}.nav.active{color:var(--blue)}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b1220ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px;margin:auto}.nav{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 2px}.nav i{display:block;font-style:normal;font-size:19px}.nav.active{color:var(--blue)}
 .view{display:none}.view.active{display:block}.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0}.daypick{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:8px 1px;text-align:center;font-size:10px}.daypick b{display:block;color:var(--ink);font-size:14px}.daypick.active{background:#1b3a5e;border-color:var(--blue);color:#cfe6ff}.daypick.today b{color:var(--green)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.card h3{margin:0 0 10px;font-size:14px}.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.metric{background:var(--panel2);border-radius:13px;padding:12px}.metric b{display:block;font-size:23px}.metric small{color:var(--muted);font-size:11px}.chart{height:130px;display:flex;align-items:end;gap:7px;padding:8px 2px 0;border-bottom:1px solid var(--line)}.chart-col{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;gap:5px}.chart-bar{width:70%;max-width:28px;background:linear-gradient(180deg,var(--blue),#315c91);border-radius:7px 7px 2px 2px;min-height:2px}
 label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[type=date],input[type=text],input[type=time]{width:100%;background:#0b1422;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px}
 .modal{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 8px}.sheet .actions button{flex:1}
 .notice{color:var(--muted);font-size:11px;line-height:1.8}.pill{display:inline-block;background:#23364e;color:#b9d8fa;border-radius:20px;padding:3px 9px;font-size:10px}
+.ig-task{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
+.ig-task-head{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700}
+.ig-task-head input{appearance:none;width:23px;height:23px;border:2px solid #536781;border-radius:50%;flex:none;margin:0;position:relative;background:transparent}
+.ig-task-head input:checked{background:var(--green);border-color:var(--green)}
+.ig-task-head input:checked:after{content:"✓";position:absolute;color:#07130f;font-weight:900;left:4px;top:-2px}
+.ig-task.done .ig-task-title{text-decoration:line-through;color:var(--muted)}
+.ig-plan{margin:9px 0 0 34px}
+.ig-plan label{margin:0 0 5px;color:var(--muted)}
+.ig-plan input{width:100%;background:#0b1422;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:42px}
+.ig-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ig-summary .metric{padding:10px 8px}
+@media(max-width:380px){.nav{font-size:9px}.nav i{font-size:17px}.ig-task{padding:11px}}
 @media(min-width:650px){main{padding:0 22px}.task{padding:14px}}
 </style>
 </head>
@@ -43,11 +55,24 @@ label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[typ
  <div class="weekstrip" id="weekStrip"></div><div class="card"><div class="section-title"><h2 id="weekDayTitle">برنامه روز</h2><span id="weekDate"></span></div><div id="weekTasks"></div></div>
  <div class="notice">زمان‌بندی مطابق برنامه هفتگی جدید تنظیم شده است. تیک‌های هر تاریخ مستقل ذخیره می‌شوند.</div>
 </section>
+<section id="instagram" class="view">
+ <div class="datebar"><div><h1>چک‌لیست اینستاگرام</h1><p id="instagramDate"></p></div><div class="date-nav"><button class="round" id="igPrevDay" aria-label="روز قبل">‹</button><button class="round" id="igNextDay" aria-label="روز بعد">›</button></div></div>
+ <div class="hero"><div class="hero-top"><div><div class="eyebrow">عملکرد اینستاگرام در این روز</div><div class="percent" id="igPercent">۰٪</div></div><span class="pill">INSTAGRAM</span></div><div class="progress"><div class="bar" id="igBar"></div></div><div class="stats"><div class="stat"><b id="igDone">۰</b><span>انجام‌شده</span></div><div class="stat"><b id="igLeft">۴</b><span>باقی‌مانده</span></div><div class="stat"><b id="igTotal">۴</b><span>کل موارد</span></div></div></div>
+ <div class="section-title"><h2>چک‌لیست روزانه</h2><span>برنامه هر روز جدا ذخیره می‌شود</span></div>
+ <div id="instagramTasks"></div>
+ <div class="actions"><button class="secondary" id="igResetDay">پاک‌کردن تیک‌های این روز</button></div>
+ <p class="notice">فقط عنوان هر بخش تیک می‌خورد. متن «برنامه امروز» را می‌توانی هر روز بنویسی و ویرایش کنی؛ متن‌ها و تیک‌ها برای هر تاریخ جداگانه ذخیره می‌شوند.</p>
+</section>
 <section id="analytics" class="view">
  <div class="datebar"><div><h1>آنالیز عملکرد</h1><p>بر اساس فعالیت‌هایی که ثبت کرده‌ای</p></div></div>
  <div class="card"><h3>گزارش روزانه</h3><div class="metric-grid"><div class="metric"><b id="aDayPct">۰٪</b><small>درصد انجام امروز</small></div><div class="metric"><b id="aDayDone">۰/۰</b><small>فعالیت انجام‌شده</small></div></div></div>
  <div class="card"><h3>گزارش این هفته <span class="pill" id="weekRange"></span></h3><div class="metric-grid"><div class="metric"><b id="aWeekPct">۰٪</b><small>میانگین پایبندی</small></div><div class="metric"><b id="aWeekDone">۰/۰</b><small>فعالیت انجام‌شده</small></div><div class="metric"><b id="aWeekDays">۰</b><small>روزهای فعال</small></div><div class="metric"><b id="aWeekHours">۰</b><small>ساعت انجام‌شده تخمینی</small></div></div><div class="chart" id="weekChart"></div></div>
  <div class="card"><h3>گزارش این ماه <span class="pill" id="monthLabel"></span></h3><div class="metric-grid"><div class="metric"><b id="aMonthPct">۰٪</b><small>میانگین پایبندی</small></div><div class="metric"><b id="aMonthDone">۰/۰</b><small>فعالیت انجام‌شده</small></div><div class="metric"><b id="aMonthDays">۰</b><small>روزهای دارای فعالیت</small></div><div class="metric"><b id="aMonthHours">۰</b><small>ساعت انجام‌شده تخمینی</small></div></div></div>
+ <div class="section-title"><h2>آنالیز اختصاصی اینستاگرام</h2><span>جدا از عملکرد برنامه شخصی</span></div>
+ <div class="card"><h3>عملکرد امروز اینستاگرام</h3><div class="metric-grid"><div class="metric"><b id="igADayPct">۰٪</b><small>درصد تکمیل</small></div><div class="metric"><b id="igADayDone">۰/۴</b><small>موارد انجام‌شده</small></div></div></div>
+ <div class="card"><h3>گزارش هفتگی اینستاگرام <span class="pill" id="igWeekRange"></span></h3><div class="metric-grid"><div class="metric"><b id="igAWeekPct">۰٪</b><small>میانگین تکمیل</small></div><div class="metric"><b id="igAWeekDone">۰/۰</b><small>موارد انجام‌شده</small></div><div class="metric"><b id="igAWeekDays">۰</b><small>روزهای دارای فعالیت</small></div></div><div class="chart" id="igWeekChart"></div></div>
+ <div class="card"><h3>گزارش ماهانه اینستاگرام <span class="pill" id="igMonthLabel"></span></h3><div class="metric-grid"><div class="metric"><b id="igAMonthPct">۰٪</b><small>میانگین تکمیل</small></div><div class="metric"><b id="igAMonthDone">۰/۰</b><small>موارد انجام‌شده</small></div><div class="metric"><b id="igAMonthDays">۰</b><small>روزهای دارای فعالیت</small></div></div></div>
+ <p class="notice">آنالیز اینستاگرام فقط بر اساس چهار عنوان چک‌لیست این بخش محاسبه می‌شود. متن برنامه‌های امروز در درصد تکمیل محاسبه نمی‌شود. گزارش برنامه شخصی قبلی بدون تغییر باقی مانده است.</p>
  <p class="notice">آمار فقط از روزهایی محاسبه می‌شود که برایشان فعالیت ثبت شده است. ساعت‌ها بر اساس بازه‌های زمانی برنامه تخمین زده می‌شوند؛ فعالیت بدون ساعت در محاسبه ساعت نمی‌آید.</p>
 </section>
 <section id="settings" class="view">
@@ -57,7 +82,7 @@ label{display:block;color:var(--muted);font-size:11px;margin:9px 0 4px}input[typ
  <div class="card"><h3>بازنشانی کامل</h3><p class="notice">این کار تمام تیک‌ها و فعالیت‌های اضافه‌شده را پاک می‌کند و قابل برگشت نیست.</p><button class="secondary danger" id="clearAll">حذف تمام اطلاعات برنامه</button></div>
 </section>
 </main>
-<nav class="bottom"><button class="nav active" data-view="home"><i>⌂</i>امروز</button><button class="nav" data-view="week"><i>▦</i>هفته</button><button class="nav" data-view="analytics"><i>▥</i>آنالیز</button><button class="nav" data-view="settings"><i>⚙</i>تنظیمات</button></nav>
+<nav class="bottom"><button class="nav active" data-view="home"><i>⌂</i>امروز</button><button class="nav" data-view="week"><i>▦</i>هفته</button><button class="nav" data-view="instagram"><i>◎</i>اینستاگرام</button><button class="nav" data-view="analytics"><i>▥</i>آنالیز</button><button class="nav" data-view="settings"><i>⚙</i>تنظیمات</button></nav>
 <div class="modal" id="taskModal"><div class="sheet"><h3>افزودن فعالیت</h3><label>عنوان فعالیت</label><input id="newName" type="text" placeholder="مثلاً مطالعه زبان"><label>ساعت شروع (اختیاری)</label><input id="newStart" type="time"><label>ساعت پایان (اختیاری)</label><input id="newEnd" type="time"><div class="actions"><button class="primary" id="saveTask">ذخیره فعالیت</button><button class="secondary" id="closeModal">انصراف</button></div></div></div>
 <script>
 const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
@@ -84,15 +109,15 @@ const templates=[
 function load(){
  try{
   let fresh=localStorage.getItem('ares-planner-v2');
-  if(fresh){let saved=JSON.parse(fresh);if(!saved.days||!saved.custom)throw new Error('Invalid saved data');
+  if(fresh){let saved=JSON.parse(fresh);if(!saved.days||!saved.custom)throw new Error('Invalid saved data');if(!saved.instagram||typeof saved.instagram!=='object')saved.instagram={};
    // نسخه زمان‌بندی تغییر کرده: تیک فعالیت‌های ثابت قبلی حذف می‌شود تا به فعالیت جدید اشتباه وصل نشود؛ فعالیت‌های شخصی و تیک آن‌ها حفظ می‌شوند.
    if(saved.scheduleVersion!==2){Object.keys(saved.days).forEach(k=>{saved.days[k]=(saved.days[k]||[]).filter(id=>String(id).startsWith('c'))});saved.scheduleVersion=2;localStorage.setItem('ares-planner-v2',JSON.stringify(saved))}
    return saved;
   }
-  let migrated={days:{},custom:{},scheduleVersion:2};let old=JSON.parse(localStorage.getItem('weekly-checklist-fa-v1')||'null');
+  let migrated={days:{},custom:{},instagram:{},scheduleVersion:2};let old=JSON.parse(localStorage.getItem('weekly-checklist-fa-v1')||'null');
   if(Array.isArray(old)){let ws=startWeek(today);old.forEach((arr,i)=>{if(!Array.isArray(arr))return;let d=shift(ws,i);});}
   return migrated;
- }catch(e){return {days:{},custom:{},scheduleVersion:2}}
+ }catch(e){return {days:{},custom:{},instagram:{},scheduleVersion:2}}
 }
 function save(){try{data.scheduleVersion=2;localStorage.setItem('ares-planner-v2',JSON.stringify(data))}catch(e){alert('فضای ذخیره‌سازی در دسترس نیست. از اطلاعاتت خروجی بگیر.')}renderAll()}
 function dowIndex(d){return (d.getDay()+1)%7}
@@ -107,14 +132,111 @@ function renderWeek(){let start=startWeek(selected),strip=document.getElementByI
 function monthBounds(d){let p=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(d),y=p.find(x=>x.type==='year').value,m=p.find(x=>x.type==='month').value;let a=new Date(d),b=new Date(d);while(true){let z=shift(a,-1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;a=z}while(true){let z=shift(b,1),q=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric'}).formatToParts(z),zy=q.find(x=>x.type==='year').value,zm=q.find(x=>x.type==='month').value;if(zy!==y||zm!==m)break;b=z}return [a,b]}
 function rangeStats(a,b){let total=0,done=0,days=0,hours=0;let end=b>today?today:b;for(let d=new Date(a);d<=end;d=shift(d,1)){let s=statsFor(d);if(s.total){total+=s.total;done+=s.done;if(s.done)days++;hours+=s.hours}}return {total,done,days,hours,pct:total?Math.round(done/total*100):0}}
 function renderAnalytics(){let day=statsFor(today),ws=startWeek(today),we=shift(ws,6),w=rangeStats(ws,we),[ms,me]=monthBounds(today),m=rangeStats(ms,me);document.getElementById('aDayPct').textContent=fa(day.pct)+'٪';document.getElementById('aDayDone').textContent=fa(day.done)+'/'+fa(day.total);document.getElementById('weekRange').textContent=fmtDate(ws)+' تا '+fmtDate(we);document.getElementById('aWeekPct').textContent=fa(w.pct)+'٪';document.getElementById('aWeekDone').textContent=fa(w.done)+'/'+fa(w.total);document.getElementById('aWeekDays').textContent=fa(w.days);document.getElementById('aWeekHours').textContent=fa(Math.round(w.hours*10)/10);document.getElementById('monthLabel').textContent=fmtDate(today).replace(/[۰-۹0-9]+/g,'').trim();document.getElementById('aMonthPct').textContent=fa(m.pct)+'٪';document.getElementById('aMonthDone').textContent=fa(m.done)+'/'+fa(m.total);document.getElementById('aMonthDays').textContent=fa(m.days);document.getElementById('aMonthHours').textContent=fa(Math.round(m.hours*10)/10);let chart=document.getElementById('weekChart');chart.innerHTML='';for(let i=0;i<7;i++){let d=shift(ws,i),s=statsFor(d),c=document.createElement('div');c.className='chart-col';c.innerHTML=`<div class="chart-bar" style="height:${s.pct}%"></div><small>${shortDays[i]}</small>`;chart.appendChild(c)}}
-function renderAll(){renderHome();renderWeek();renderAnalytics()}
+
+
+const instagramItems=[
+ {id:'story',title:'استوری روزانه',plan:true,placeholder:'برنامه امروز برای استوری را بنویس...'},
+ {id:'content',title:'تولید محتوا',plan:true,placeholder:'برنامه امروز برای تولید محتوا را بنویس...'},
+ {id:'reelpost',title:'پست یا ریلز گذاری',plan:true,placeholder:'برنامه امروز برای پست یا ریلز را بنویس...'},
+ {id:'review',title:'بررسی شرایط پیج و روند کاری',plan:false}
+];
+function instagramRecord(d){
+ const key=iso(d);
+ if(!data.instagram[key])data.instagram[key]={checked:[],plans:{}};
+ if(!Array.isArray(data.instagram[key].checked))data.instagram[key].checked=[];
+ if(!data.instagram[key].plans||typeof data.instagram[key].plans!=='object')data.instagram[key].plans={};
+ return data.instagram[key];
+}
+function instagramStats(d){
+ const rec=instagramRecord(d);
+ const done=instagramItems.filter(item=>rec.checked.includes(item.id)).length;
+ return {done,total:instagramItems.length,pct:Math.round(done/instagramItems.length*100)};
+}
+function renderInstagram(){
+ document.getElementById('instagramDate').textContent=fmtDate(selected);
+ const rec=instagramRecord(selected),st=instagramStats(selected);
+ document.getElementById('igPercent').textContent=fa(st.pct)+'٪';
+ document.getElementById('igBar').style.width=st.pct+'%';
+ document.getElementById('igDone').textContent=fa(st.done);
+ document.getElementById('igLeft').textContent=fa(st.total-st.done);
+ document.getElementById('igTotal').textContent=fa(st.total);
+ const root=document.getElementById('instagramTasks');root.innerHTML='';
+ instagramItems.forEach(item=>{
+  const done=rec.checked.includes(item.id);
+  const card=document.createElement('div');card.className='ig-task'+(done?' done':'');
+  const head=document.createElement('div');head.className='ig-task-head';
+  const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=done;
+  checkbox.setAttribute('aria-label','انجام '+item.title);
+  const title=document.createElement('span');title.className='ig-task-title';title.textContent=item.title;
+  checkbox.addEventListener('change',()=>{
+   const record=instagramRecord(selected),set=new Set(record.checked);
+   checkbox.checked?set.add(item.id):set.delete(item.id);
+   record.checked=[...set];save();
+  });
+  head.append(checkbox,title);card.append(head);
+  if(item.plan){
+   const wrap=document.createElement('div');wrap.className='ig-plan';
+   const label=document.createElement('label');label.textContent='برنامه امروز:';
+   const input=document.createElement('input');input.type='text';
+   input.value=rec.plans[item.id]||'';input.placeholder=item.placeholder;
+   input.addEventListener('input',()=>{
+    instagramRecord(selected).plans[item.id]=input.value;
+    saveDataOnly();
+   });
+   wrap.append(label,input);card.append(wrap);
+  }
+  root.append(card);
+ });
+}
+function saveDataOnly(){
+ try{data.scheduleVersion=2;localStorage.setItem('ares-planner-v2',JSON.stringify(data))}
+ catch(e){alert('فضای ذخیره‌سازی در دسترس نیست. از اطلاعاتت خروجی بگیر.')}
+}
+function instagramRangeStats(a,b){
+ let total=0,done=0,days=0;
+ const end=b>today?today:b;
+ for(let d=new Date(a);d<=end;d=shift(d,1)){
+  const key=iso(d),rec=data.instagram[key];
+  total+=instagramItems.length;
+  const count=rec&&Array.isArray(rec.checked)?instagramItems.filter(item=>rec.checked.includes(item.id)).length:0;
+  done+=count;
+  if(rec&&(count>0||Object.values(rec.plans||{}).some(value=>String(value).trim())))days++;
+ }
+ return {total,done,days,pct:total?Math.round(done/total*100):0};
+}
+function renderInstagramAnalytics(){
+ const day=instagramStats(today),ws=startWeek(today),we=shift(ws,6);
+ const week=instagramRangeStats(ws,we),[ms,me]=monthBounds(today),month=instagramRangeStats(ms,me);
+ document.getElementById('igADayPct').textContent=fa(day.pct)+'٪';
+ document.getElementById('igADayDone').textContent=fa(day.done)+'/'+fa(day.total);
+ document.getElementById('igWeekRange').textContent=fmtDate(ws)+' تا '+fmtDate(we);
+ document.getElementById('igAWeekPct').textContent=fa(week.pct)+'٪';
+ document.getElementById('igAWeekDone').textContent=fa(week.done)+'/'+fa(week.total);
+ document.getElementById('igAWeekDays').textContent=fa(week.days);
+ document.getElementById('igMonthLabel').textContent=fmtDate(today).replace(/[۰-۹0-9]+/g,'').trim();
+ document.getElementById('igAMonthPct').textContent=fa(month.pct)+'٪';
+ document.getElementById('igAMonthDone').textContent=fa(month.done)+'/'+fa(month.total);
+ document.getElementById('igAMonthDays').textContent=fa(month.days);
+ const chart=document.getElementById('igWeekChart');chart.innerHTML='';
+ for(let i=0;i<7;i++){
+  const d=shift(ws,i),stats=instagramStats(d),col=document.createElement('div');
+  col.className='chart-col';
+  col.innerHTML=`<div class="chart-bar" style="height:${stats.pct}%"></div><small>${shortDays[i]}</small>`;
+  chart.append(col);
+ }
+}
+
+function renderAll(){renderHome();renderWeek();renderAnalytics();renderInstagram();renderInstagramAnalytics()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));renderAll()});
 document.getElementById('prevDay').onclick=()=>{selected=shift(selected,-1);renderAll()};document.getElementById('nextDay').onclick=()=>{selected=shift(selected,1);renderAll()};document.getElementById('weekToday').onclick=()=>{selected=new Date(today);renderAll()};
+document.getElementById('igPrevDay').onclick=()=>{selected=shift(selected,-1);renderAll()};
+document.getElementById('igNextDay').onclick=()=>{selected=shift(selected,1);renderAll()};
+document.getElementById('igResetDay').onclick=()=>{if(confirm('تیک‌ها و متن برنامه اینستاگرام این روز پاک شوند؟')){delete data.instagram[iso(selected)];save()}};
 const modal=document.getElementById('taskModal');document.getElementById('addTask').onclick=()=>{document.getElementById('newName').value='';document.getElementById('newStart').value='';document.getElementById('newEnd').value='';modal.classList.add('show')};document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');document.getElementById('saveTask').onclick=()=>{let name=document.getElementById('newName').value.trim();if(!name){alert('عنوان فعالیت را وارد کن');return}let key=iso(selected);data.custom[key]=data.custom[key]||[];data.custom[key].push({id:'c'+Date.now(),name,start:document.getElementById('newStart').value,end:document.getElementById('newEnd').value});modal.classList.remove('show');save()};
 document.getElementById('resetDay').onclick=()=>{if(confirm('تیک‌های این روز پاک شوند؟')){delete data.days[iso(selected)];save()}};
 document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ares-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('importData').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.custom)throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){data=x;save();alert('بازیابی انجام شد')}}catch(err){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)};
-document.getElementById('clearAll').onclick=()=>{if(confirm('همه سوابق و فعالیت‌های اضافه‌شده برای همیشه پاک شوند؟')){data={days:{},custom:{},scheduleVersion:2};save()}};
+document.getElementById('importData').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.days||!x.custom)throw 0;if(confirm('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟')){data=x;if(!data.instagram)data.instagram={};save();alert('بازیابی انجام شد')}}catch(err){alert('فایل پشتیبان معتبر نیست')}};r.readAsText(f)};
+document.getElementById('clearAll').onclick=()=>{if(confirm('همه سوابق و فعالیت‌های اضافه‌شده برای همیشه پاک شوند؟')){data={days:{},custom:{},instagram:{},scheduleVersion:2};save()}};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
 </script>
